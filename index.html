@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quicker Maths Chapter-Wise CBT Master Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .math-font { font-family: 'Cambria Math', 'Times New Roman', serif; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden select-none">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="bg-indigo-900 text-white shadow-md z-20 flex-shrink-0">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-amber-400 text-indigo-950 p-2 rounded-lg font-black text-lg shadow">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base md:text-lg leading-tight tracking-wide">
+            CBT Master Portal &bull; <span class="text-amber-300 font-normal">Quicker Maths by M. Tyra</span>
+          </h1>
+          <p class="text-xs text-indigo-200">Standardized Computer-Based Test Engine | Chapter-Wise Tiered Training</p>
+        </div>
+      </div>
+
+      <!-- Action Controls & Live Timer -->
+      <div class="flex items-center space-x-2 md:space-x-4">
+        <div id="timerCard" class="bg-indigo-950/90 border border-indigo-700/60 px-3 py-1.5 rounded-lg flex items-center space-x-2">
+          <i class="fa-regular fa-clock text-amber-400 text-sm animate-pulse"></i>
+          <div>
+            <div class="text-[9px] text-indigo-300 uppercase tracking-wider font-semibold">Time Remaining</div>
+            <div id="timerDisplay" class="font-mono text-sm md:text-base font-bold text-amber-300">25:00</div>
+          </div>
+        </div>
+
+        <button id="scratchpadBtn" class="bg-indigo-800 hover:bg-indigo-700 border border-indigo-600 px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-pen-to-square text-amber-300"></i>
+          <span class="hidden sm:inline">Scratchpad</span>
+        </button>
+
+        <button id="formulaBtn" class="bg-indigo-800 hover:bg-indigo-700 border border-indigo-600 px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-book-bookmark text-emerald-300"></i>
+          <span class="hidden sm:inline">Formula Vault</span>
+        </button>
+
+        <button id="syllabusBtn" class="bg-amber-500 hover:bg-amber-400 text-indigo-950 font-semibold px-2.5 py-1.5 rounded-lg text-xs flex items-center space-x-1.5 shadow transition">
+          <i class="fa-solid fa-list-check"></i>
+          <span class="hidden sm:inline">36-Ch Blueprint</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Info Ribbon -->
+    <div class="bg-indigo-950 px-4 py-1 border-t border-indigo-800 text-[11px] flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="text-indigo-300">Candidate: <strong class="text-white">Aspirant ID #8492</strong></span>
+        <span class="text-indigo-400">|</span>
+        <span class="text-indigo-300">Marking: <strong class="text-emerald-400">+1.0</strong> / <strong class="text-rose-400">-0.25</strong></span>
+      </div>
+      <div class="flex items-center space-x-2 text-[11px] text-indigo-300">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Secure CBT Environment Active</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN TEST CONTAINER ================= -->
+  <main class="flex-1 flex overflow-hidden">
+    
+    <!-- LEFT PANEL: Question Viewport & Action Controls (70%) -->
+    <section class="flex-1 flex flex-col bg-white overflow-hidden border-r border-slate-200">
+      
+      <!-- Filter Bar -->
+      <div class="bg-slate-50 border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+        <div class="flex items-center space-x-2">
+          <label class="text-xs font-semibold text-slate-600">Chapter Module:</label>
+          <select id="chapterSelect" class="text-xs font-medium bg-white border border-slate-300 rounded px-2.5 py-1 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm">
+            <option value="all">Full Comprehensive Diagnostic (All Chapters)</option>
+            <option value="ch3_5">Ch. 2-5: Speed Addition, Multiplication & Duplex Squaring</option>
+            <option value="ch4_12">Ch. 4 & 12: Divisibility, Osculators & Number System</option>
+            <option value="ch7_9">Ch. 7-9: H.C.F., L.C.M., Fractions & Recurring Decimals</option>
+            <option value="ch10">Ch. 10: Elementary Algebra, Remainders & Quadratics</option>
+            <option value="ch14_15">Ch. 14-15: Permutation, Combination & Probability</option>
+            <option value="ch16_21_22">Ch. 16, 21, 22: Ratios, Percentages & Commercial Shortcuts</option>
+          </select>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <label class="text-xs font-semibold text-slate-600">Tier:</label>
+          <div class="inline-flex rounded shadow-sm" role="group">
+            <button type="button" data-filter="all" class="tier-filter-btn px-2.5 py-1 text-xs font-medium rounded-l bg-indigo-600 text-white border border-indigo-600">All</button>
+            <button type="button" data-filter="easy" class="tier-filter-btn px-2.5 py-1 text-xs font-medium bg-white text-slate-700 border-t border-b border-r border-slate-300 hover:bg-slate-50">L1 (Easy)</button>
+            <button type="button" data-filter="medium" class="tier-filter-btn px-2.5 py-1 text-xs font-medium bg-white text-slate-700 border-t border-b border-r border-slate-300 hover:bg-slate-50">L2 (Hard)</button>
+            <button type="button" data-filter="hard" class="tier-filter-btn px-2.5 py-1 text-xs font-medium rounded-r bg-white text-slate-700 border-t border-b border-r border-slate-300 hover:bg-slate-50">L3 (Harder)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question & Options Card -->
+      <div id="questionContainer" class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center space-x-2.5">
+            <span id="qNumberBadge" class="bg-indigo-100 text-indigo-900 text-xs font-bold px-3 py-1 rounded">
+              Question 01
+            </span>
+            <span id="qTierBadge" class="bg-amber-100 text-amber-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-200">
+              Level 1: Foundation
+            </span>
+            <span id="qChapterBadge" class="text-xs text-slate-500 font-medium hidden sm:inline">
+              Chapter Module
+            </span>
+          </div>
+          <div class="text-xs text-slate-500">
+            Time target: <span class="font-mono font-bold text-slate-700">60 sec</span>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="text-slate-900 text-base md:text-lg font-medium leading-relaxed math-font" id="questionText">
+          Loading Question Content...
+        </div>
+
+        <!-- Options Container -->
+        <div class="space-y-3 pt-1" id="optionsContainer">
+          <!-- Dynamically Injected Options -->
+        </div>
+
+        <!-- Socratic Hint Collapsible -->
+        <div class="pt-2">
+          <button id="toggleHintBtn" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center space-x-1.5 focus:outline-none">
+            <i class="fa-regular fa-lightbulb"></i>
+            <span>Professor's Socratic Hint</span>
+          </button>
+          <div id="hintBox" class="hidden mt-2 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-normal">
+            <i class="fa-solid fa-compass text-amber-600 mr-1.5"></i>
+            <span id="hintContent"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Action Buttons -->
+      <footer class="bg-slate-50 border-t border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center space-x-2">
+          <button id="prevBtn" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 bg-white hover:bg-slate-100 text-xs font-semibold flex items-center space-x-1 transition disabled:opacity-40">
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            <span>Previous</span>
+          </button>
+          <button id="markReviewBtn" class="px-3.5 py-1.5 rounded-lg border border-purple-300 text-purple-700 bg-purple-50 hover:bg-purple-100 text-xs font-semibold flex items-center space-x-1 transition">
+            <i class="fa-regular fa-bookmark text-[10px]"></i>
+            <span>Mark for Review & Next</span>
+          </button>
+          <button id="clearResponseBtn" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 bg-white hover:bg-slate-100 text-xs font-semibold transition">
+            Clear Selection
+          </button>
+        </div>
+
+        <div>
+          <button id="saveNextBtn" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center space-x-1.5 transition">
+            <span>Save & Next</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+      </footer>
+
+    </section>
+
+    <!-- RIGHT PANEL: Question Palette & CBT Controller (30%) -->
+    <aside class="w-80 lg:w-96 bg-slate-50 flex flex-col overflow-hidden border-l border-slate-200 flex-shrink-0">
+      
+      <!-- Candidate Profile -->
+      <div class="p-3 border-b border-slate-200 bg-white flex items-center space-x-3 flex-shrink-0">
+        <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs border border-indigo-200 shadow-sm">
+          MT
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-800">Master Candidate Console</div>
+          <div class="text-[10px] text-slate-500">M. Tyra Competitive Aptitude Suite</div>
+        </div>
+      </div>
+
+      <!-- CBT Status Legend (Standard NTA/IBPS Spec) -->
+      <div class="p-2.5 border-b border-slate-200 bg-slate-50 text-[11px] flex-shrink-0">
+        <div class="grid grid-cols-2 gap-2 text-slate-600">
+          <div class="flex items-center space-x-1.5">
+            <span id="legendAnswered" class="w-5 h-5 rounded bg-emerald-500 text-white font-bold flex items-center justify-center text-[10px]">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <span id="legendNotAnswered" class="w-5 h-5 rounded bg-rose-500 text-white font-bold flex items-center justify-center text-[10px]">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <span id="legendNotVisited" class="w-5 h-5 rounded bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-[10px]">0</span>
+            <span>Not Visited</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <span id="legendMarked" class="w-5 h-5 rounded bg-purple-600 text-white font-bold flex items-center justify-center text-[10px]">0</span>
+            <span>Marked for Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Palette Grid -->
+      <div class="flex-1 overflow-y-auto p-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Question Palette</span>
+          <span id="paletteTotalCount" class="text-[11px] font-semibold text-slate-500">Total: 22 Qs</span>
+        </div>
+        <div id="paletteGrid" class="grid grid-cols-5 gap-2 pt-1">
+          <!-- Dynamic Grid Buttons -->
+        </div>
+      </div>
+
+      <!-- Submission Controls -->
+      <div class="p-3 border-t border-slate-200 bg-white flex flex-col space-y-2 flex-shrink-0">
+        <button id="submitTestBtn" class="w-full py-2.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-xs shadow-md transition flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Submit Comprehensive CBT</span>
+        </button>
+        <button id="resetTestBtn" class="w-full py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-medium transition">
+          Reset All Responses
+        </button>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ================= IN-APP MODAL NOTIFICATION (NO ALERT) ================= -->
+  <div id="noticeModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-5 text-center space-y-4">
+      <div id="noticeIcon" class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-bell"></i>
+      </div>
+      <div>
+        <h4 id="noticeTitle" class="text-base font-bold text-slate-800">Notification</h4>
+        <p id="noticeMsg" class="text-xs text-slate-600 mt-1">Message content</p>
+      </div>
+      <div class="flex justify-center space-x-2" id="noticeActions">
+        <button id="closeNoticeBtn" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition">
+          Acknowledge
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: DIGITAL SCRATCHPAD ================= -->
+  <div id="scratchpadModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col h-[560px]">
+      <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-pen-nib text-amber-400"></i>
+          <h3 class="font-bold text-sm">CBT Virtual Scratchpad & Calculation Board</h3>
+        </div>
+        <button id="closeScratchpadBtn" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Scratchpad Controls -->
+      <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs flex-shrink-0">
+        <div class="flex items-center space-x-3">
+          <button id="penToolBtn" class="px-2.5 py-1 rounded bg-indigo-600 text-white font-medium flex items-center space-x-1">
+            <i class="fa-solid fa-pen"></i><span>Pen</span>
+          </button>
+          <button id="eraserToolBtn" class="px-2.5 py-1 rounded bg-white text-slate-700 border border-slate-300 font-medium hover:bg-slate-50 flex items-center space-x-1">
+            <i class="fa-solid fa-eraser"></i><span>Eraser</span>
+          </button>
+          <input type="color" id="penColorPicker" value="#1e293b" class="w-6 h-6 rounded cursor-pointer border border-slate-300">
+          <select id="penSizeSelect" class="border border-slate-300 rounded px-1.5 py-0.5 text-xs bg-white">
+            <option value="2">Fine (2px)</option>
+            <option value="4" selected>Medium (4px)</option>
+            <option value="8">Broad (8px)</option>
+          </select>
+        </div>
+        <div>
+          <button id="clearCanvasBtn" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 font-medium hover:bg-rose-100">
+            Clear Pad
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Area -->
+      <div class="flex-1 bg-white relative cursor-crosshair overflow-hidden" id="canvasWrapper">
+        <canvas id="scratchCanvas" class="w-full h-full block"></canvas>
+      </div>
+      <div class="bg-slate-50 px-4 py-1.5 border-t border-slate-200 text-[11px] text-slate-500 flex justify-between">
+        <span>Professor's Advice: Apply mental cross-multiplication & digit-sums directly.</span>
+        <span>Canvas auto-persists throughout session.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: FORMULA VAULT ================= -->
+  <div id="formulaModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="bg-indigo-950 text-white px-5 py-3 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-bolt text-amber-400"></i>
+          <h3 class="font-bold text-sm md:text-base">M. Tyra's Quicker Maths &bull; Shortcut & Formula Vault</h3>
+        </div>
+        <button id="closeFormulaBtn" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-4 text-xs text-slate-700">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <h4 class="font-bold text-indigo-900 text-sm mb-2 flex items-center">
+              <i class="fa-solid fa-divide mr-2 text-indigo-600"></i>Osculator Principles for Prime Divisors
+            </h4>
+            <ul class="space-y-1.5 leading-relaxed">
+              <li><strong>Divisor 7:</strong> Negative osculator is $2$ ($7 \times 3 = 21 = 2 \times 10 + 1$). Subtract twice the units digit.</li>
+              <li><strong>Divisor 13:</strong> 'One-more' positive osculator is $4$ ($13 \times 3 = 39 = 4 \times 10 - 1$). Add 4 times the units digit.</li>
+              <li><strong>Divisor 17:</strong> Negative osculator is $5$ ($17 \times 3 = 51 = 5 \times 10 + 1$). Subtract 5 times the units digit.</li>
+              <li><strong>Divisor 19:</strong> 'One-more' osculator is $2$ ($19 \times 1 = 19 = 2 \times 10 - 1$). Add twice the units digit.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <h4 class="font-bold text-indigo-900 text-sm mb-2 flex items-center">
+              <i class="fa-solid fa-calculator mr-2 text-indigo-600"></i>Duplex Combination Squaring ($D$)
+            </h4>
+            <ul class="space-y-1.5 leading-relaxed">
+              <li>Single digit $a$: $D(a) = a^2$</li>
+              <li>Two digits $ab$: $D(ab) = 2ab$</li>
+              <li>Three digits $abc$: $D(abc) = 2ac + b^2$</li>
+              <li>Four digits $abcd$: $D(abcd) = 2ad + 2bc$</li>
+              <li><strong>Ending in 5:</strong> $(A5)^2 = [A(A+1)] \mid 25$</li>
+              <li><strong>Base 100:</strong> $(100 \pm x)^2 = (100 \pm 2x) \times 100 + x^2$</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <h4 class="font-bold text-indigo-900 text-sm mb-2 flex items-center">
+              <i class="fa-solid fa-arrow-down-9-1 mr-2 text-indigo-600"></i>Successive Division Remainder Formula
+            </h4>
+            <p class="mb-2">If a number is successively divided by divisors $d_1, d_2$ leaving remainders $r_1, r_2$, the single combined remainder on dividing by $(d_1 \times d_2)$ is:</p>
+            <div class="bg-amber-100 p-2 rounded border border-amber-300 font-mono text-center font-bold text-amber-950">
+              Remainder = (d₁ × r₂) + r₁
+            </div>
+            <p class="mt-2 text-[11px] text-slate-500">For 3 divisors ($d_1, d_2, d_3$): $R = r_1 + d_1 r_2 + d_1 d_2 r_3$.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <h4 class="font-bold text-indigo-900 text-sm mb-2 flex items-center">
+              <i class="fa-solid fa-percent mr-2 text-indigo-600"></i>Commercial & Percentage Shortcuts
+            </h4>
+            <ul class="space-y-1.5 leading-relaxed">
+              <li><strong>Net Change:</strong> If price rises $x\%$ and falls $y\%$, net $= \left(x - y - \frac{xy}{100}\right)\%$.</li>
+              <li><strong>Equal $+x\%$ and $-x\%$:</strong> Net is always a loss of $\frac{x^2}{100}\%$.</li>
+              <li><strong>Consumption Offset:</strong> If price rises $r\%$, reduce consumption by $\frac{r}{100+r} \times 100\%$.</li>
+              <li><strong>Dishonest Dealer:</strong> Profit $\\% = \\frac{\\text{Error}}{\\text{False Weight}} \\times 100\\%$.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: 36-CHAPTER CURRICULUM MATRIX ================= -->
+  <div id="syllabusModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="bg-indigo-950 text-white px-5 py-3 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h3 class="font-bold text-base">36-Chapter CBT Curriculum & Pedagogical Matrix</h3>
+          <p class="text-xs text-indigo-300">Target Progression: Level 1 (Easy) &bull; Level 2 (Hard) &bull; Level 3 (Harder)</p>
+        </div>
+        <button id="closeSyllabusBtn" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 text-xs text-slate-700 space-y-3">
+        <p class="text-slate-600">Mastery of quantitative aptitude requires progressive time-budgeting and dual-path conceptual fluency:</p>
+        <div class="border border-slate-200 rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-2.5">Chapters</th>
+                <th class="p-2.5">Core Quicker Methods</th>
+                <th class="p-2.5">Level 1 (Easy)</th>
+                <th class="p-2.5">Level 2 (Hard)</th>
+                <th class="p-2.5">Level 3 (Harder)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">1 - 3</td>
+                <td class="p-2">Speed Addition, Subtraction & Vedic Multiplication</td>
+                <td class="p-2">11, 12, 13, 25 multipliers</td>
+                <td class="p-2">Cross-multiplication 2x2 & 3x3</td>
+                <td class="p-2">Digit-sum casting out nines verification</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">4, 12</td>
+                <td class="p-2">Divisibility, Number System & Osculators</td>
+                <td class="p-2">Tests for 2, 3, 4, 8, 9, 11</td>
+                <td class="p-2">Osculators for 7, 13, 17, 19</td>
+                <td class="p-2">Successive remainders & factor indices</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">5 - 6</td>
+                <td class="p-2">Duplex Squaring & Cubing Shortcuts</td>
+                <td class="p-2">Squares ending in 5 & base 100</td>
+                <td class="p-2">2-digit Duplex Combination</td>
+                <td class="p-2">Multi-digit Duplex & Cube ratio rows</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">7 - 9</td>
+                <td class="p-2">H.C.F., L.C.M., Fractions & Recurring Decimals</td>
+                <td class="p-2">Fractional HCF/LCM rules</td>
+                <td class="p-2">Simultaneous tolling & circular tracks</td>
+                <td class="p-2">Mixed recurring decimal conversion</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">10, 11</td>
+                <td class="p-2">Algebraic Identities, Quadratics & Surds</td>
+                <td class="p-2">Standard identities & roots</td>
+                <td class="p-2">Remainder & factor theorem</td>
+                <td class="p-2">Sign-schemes & quadratic optimization</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">14, 15</td>
+                <td class="p-2">Permutation, Combination & Probability</td>
+                <td class="p-2">Basic factorials & handshakes</td>
+                <td class="p-2">Seating arrangement constraints</td>
+                <td class="p-2">Non-replacement multi-item draws</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-bold text-indigo-700">16, 18, 21</td>
+                <td class="p-2">Ratios, Percentages, Profit & Loss</td>
+                <td class="p-2">Direct & compound ratios</td>
+                <td class="p-2">Dishonest weights & true/false ratios</td>
+                <td class="p-2">Alligation cross & net consumption shift</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESULTS & EXPLANATION REPORT MODAL ================= -->
+  <div id="resultsModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      
+      <!-- Report Header -->
+      <div class="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h2 class="text-base md:text-lg font-bold flex items-center">
+            <i class="fa-solid fa-square-poll-vertical text-amber-400 mr-2.5"></i>
+            CBT Scorecard & Professor's Analytical Review
+          </h2>
+          <p class="text-xs text-indigo-300">Complete performance evaluation with dual-method derivations</p>
+        </div>
+        <button id="closeResultsBtn" class="text-slate-300 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Report Body -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        
+        <!-- Score Overview Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-center">
+            <div class="text-[11px] text-indigo-600 font-semibold uppercase">Total Score</div>
+            <div id="resFinalScore" class="text-2xl font-black text-indigo-950 mt-1">0.00</div>
+            <div id="resMaxScore" class="text-[10px] text-slate-500 mt-0.5">Out of 22.00</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-center">
+            <div class="text-[11px] text-emerald-600 font-semibold uppercase">Accuracy</div>
+            <div id="resAccuracy" class="text-2xl font-black text-emerald-900 mt-1">0%</div>
+            <div id="resCorrectRatio" class="text-[10px] text-slate-500 mt-0.5">0 Correct / 0 Attempted</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 rounded-xl p-4 text-center">
+            <div class="text-[11px] text-amber-600 font-semibold uppercase">Attempt Rate</div>
+            <div id="resAttemptRate" class="text-2xl font-black text-amber-900 mt-1">0%</div>
+            <div id="resAttemptedCount" class="text-[10px] text-slate-500 mt-0.5">0 of 22 answered</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-100 rounded-xl p-4 text-center">
+            <div class="text-[11px] text-rose-600 font-semibold uppercase">Negative Penalty</div>
+            <div id="resPenalty" class="text-2xl font-black text-rose-900 mt-1">-0.00</div>
+            <div id="resIncorrectCount" class="text-[10px] text-slate-500 mt-0.5">0 wrong (-0.25 ea)</div>
+          </div>
+        </div>
+
+        <!-- Solutions Header & Filter -->
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h3 class="text-sm font-bold text-slate-800">Itemized Solutions & Dual-Method Explanations</h3>
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="text-slate-500">Filter:</span>
+            <button id="filterAllRevBtn" class="px-2.5 py-1 rounded bg-indigo-600 text-white font-medium">All</button>
+            <button id="filterIncorrectRevBtn" class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium">Mistakes Only</button>
+          </div>
+        </div>
+
+        <!-- Detailed Solutions List -->
+        <div id="detailedSolutionsList" class="space-y-4">
+          <!-- Dynamically Injected Question Solution Cards -->
+        </div>
+
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-3 flex items-center justify-between flex-shrink-0">
+        <button id="retakeExamBtn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition">
+          <i class="fa-solid fa-rotate-right mr-1.5"></i>Retake Test
+        </button>
+        <button id="printReportBtn" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-xs transition">
+          <i class="fa-solid fa-print mr-1.5"></i>Print Report
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MASTER JAVASCRIPT ================= -->
+  <script>
+    /* Question Database (Chapter-Wise & Tiered) */
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        chapter: "ch4_12",
+        chapterName: "Ch 4 & 12: Divisibility & Numbers",
+        tier: "easy",
+        tierLabel: "Level 1: Foundation",
+        question: "A number is divisible by 8 if which of the following conditions is satisfied?",
+        options: [
+          { text: "Its last two digits are divisible by 8", isCorrect: false },
+          { text: "The sum of all its digits is divisible by 8", isCorrect: false },
+          { text: "Its last three digits are divisible by 8 or are all zeros", isCorrect: true },
+          { text: "Its alternating sum of digits is zero", isCorrect: false }
+        ],
+        hint: "Powers of 2 evaluate terminal blocks: 2 checks 1 digit, 4 checks 2 digits, 8 checks 3 digits.",
+        conventional: "Any integer $N = 1000a + b$. Because $1000 = 8 \\times 125$, the term $1000a$ is always divisible by 8. Hence divisibility rests entirely on $b$.",
+        quickerMethod: "Direct check: $8 = 2^3$, so examine only the last 3 digits or whether they are all zeros."
+      },
+      {
+        id: 2,
+        chapter: "ch4_12",
+        chapterName: "Ch 4 & 12: Divisibility & Numbers",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "In speed arithmetic, what is the 'one-more' osculator (positive osculator) for checking divisibility by 13?",
+        options: [
+          { text: "2", isCorrect: false },
+          { text: "4", isCorrect: true },
+          { text: "5", isCorrect: false },
+          { text: "9", isCorrect: false }
+        ],
+        hint: "Find the multiple of 13 ending in 9 (one less than a multiple of 10).",
+        conventional: "Repeated manual division requires subtracting chunks of 13, taking 30-45 seconds.",
+        quickerMethod: "$13 \\times 3 = 39 = (4 \\times 10) - 1$. Since it is one less than $40$, the 'one-more' osculator is 4."
+      },
+      {
+        id: 3,
+        chapter: "ch4_12",
+        chapterName: "Ch 4 & 12: Divisibility & Numbers",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "A number when divided successively by 5 and 7 leaves remainders 2 and 4 respectively. What is the remainder when divided by 35?",
+        options: [
+          { text: "14", isCorrect: false },
+          { text: "22", isCorrect: true },
+          { text: "18", isCorrect: false },
+          { text: "26", isCorrect: false }
+        ],
+        hint: "Successive remainder formula: $R = (d_1 \\times r_2) + r_1$.",
+        conventional: "$N = 5q_1 + 2$ and $q_1 = 7q_2 + 4 \\implies N = 5(7q_2 + 4) + 2 = 35q_2 + 22$. Remainder is 22.",
+        quickerMethod: "Formula: $\\text{Remainder} = d_1 \\times r_2 + r_1 = (5 \\times 4) + 2 = 22$."
+      },
+      {
+        id: 4,
+        chapter: "ch4_12",
+        chapterName: "Ch 4 & 12: Divisibility & Numbers",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "How many zeros are at the end of the product: $12 \\times 18 \\times 15 \\times 40 \\times 25 \\times 16 \\times 55 \\times 105$?",
+        options: [
+          { text: "4", isCorrect: false },
+          { text: "5", isCorrect: false },
+          { text: "6", isCorrect: true },
+          { text: "8", isCorrect: false }
+        ],
+        hint: "Each terminal zero is formed by a factor pair of $(2 \\times 5)$. Find $\\min(n_2, n_5)$.",
+        conventional: "Performing full multiplication produces 4191264000000, revealing 6 zeros.",
+        quickerMethod: "Powers of 5: $15(5^1), 40(5^1), 25(5^2), 55(5^1), 105(5^1) \\implies 5^6$. Powers of 2: $12(2^2), 18(2^1), 40(2^3), 16(2^4) \\implies 2^{10}$. Total zeros $= \\min(10, 6) = 6$."
+      },
+      {
+        id: 5,
+        chapter: "ch3_5",
+        chapterName: "Ch 2-5: Speed Arithmetic & Squaring",
+        tier: "easy",
+        tierLabel: "Level 1: Foundation",
+        question: "Using the speed shortcut for squaring numbers ending in 5, what is the value of $(85)^2$?",
+        options: [
+          { text: "7225", isCorrect: true },
+          { text: "7025", isCorrect: false },
+          { text: "7425", isCorrect: false },
+          { text: "7125", isCorrect: false }
+        ],
+        hint: "Multiply the tens digit by the next consecutive integer, then annex 25.",
+        conventional: "Calculate $85 \\times 85$ via two partial products: $425 + 6800 = 7225$.",
+        quickerMethod: "$(A5)^2 = [A \\times (A + 1)] \\mid 25$. Here $8 \\times 9 = 72$. Annex 25 $\\implies 7225$."
+      },
+      {
+        id: 6,
+        chapter: "ch3_5",
+        chapterName: "Ch 2-5: Speed Arithmetic & Squaring",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "What is the product of $5892 \\times 11$ using the 'Add the Right Neighbour' rule?",
+        options: [
+          { text: "64712", isCorrect: false },
+          { text: "64812", isCorrect: true },
+          { text: "63812", isCorrect: false },
+          { text: "65812", isCorrect: false }
+        ],
+        hint: "Prefix 0: $05892$. Starting from right, add each digit to its right neighbour.",
+        conventional: "Compute $58920 + 5892 = 64812$.",
+        quickerMethod: "Units: 2; Tens: $9+2=11$ (1, carry 1); Hundreds: $8+9+1=18$ (8, carry 1); Thousands: $5+8+1=14$ (4, carry 1); Left: $0+5+1=6 \\implies 64812$."
+      },
+      {
+        id: 7,
+        chapter: "ch3_5",
+        chapterName: "Ch 2-5: Speed Arithmetic & Squaring",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "Using the Duplex Combination process ($D$), what is the Duplex value of the four-digit group $7358$?",
+        options: [
+          { text: "112", isCorrect: false },
+          { text: "142", isCorrect: true },
+          { text: "156", isCorrect: false },
+          { text: "138", isCorrect: false }
+        ],
+        hint: "For four equidistant digits $abcd$, $D = 2(ad) + 2(bc)$.",
+        conventional: "Computing raw algebraic products without symmetrical cross-pairing.",
+        quickerMethod: "$D(abcd) = 2(ad) + 2(bc) = 2(7 \\times 8) + 2(3 \\times 5) = 112 + 30 = 142$."
+      },
+      {
+        id: 8,
+        chapter: "ch3_5",
+        chapterName: "Ch 2-5: Speed Arithmetic & Squaring",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "Evaluate $(993)^2$ using the algebraic base-$1000$ shortcut $[(x+y)(x-y) + y^2]$:",
+        options: [
+          { text: "986049", isCorrect: true },
+          { text: "986490", isCorrect: false },
+          { text: "984049", isCorrect: false },
+          { text: "987049", isCorrect: false }
+        ],
+        hint: "993 is 7 below 1000. Take $y = 7$.",
+        conventional: "Multiplying $993 \\times 993$ through three multi-digit rows.",
+        quickerMethod: "$(993 - 7)(993 + 7) + 7^2 = (986)(1000) + 49 = 986049$."
+      },
+      {
+        id: 9,
+        chapter: "ch7_9",
+        chapterName: "Ch 7-9: HCF, LCM, Fractions & Decimals",
+        tier: "easy",
+        tierLabel: "Level 1: Foundation",
+        question: "What is the H.C.F. of the vulgar fractions $\\frac{6}{1}, \\frac{60}{17},$ and $\\frac{12}{17}$?",
+        options: [
+          { text: "6 / 17", isCorrect: true },
+          { text: "12 / 17", isCorrect: false },
+          { text: "60 / 17", isCorrect: false },
+          { text: "1 / 17", isCorrect: false }
+        ],
+        hint: "$\\text{HCF of fractions} = \\frac{\\text{HCF of Numerators}}{\\text{LCM of Denominators}}$.",
+        conventional: "Equating all fractions to denominator 17 and calculating greatest divisor.",
+        quickerMethod: "$\\text{HCF} = \\frac{\\text{HCF}(6, 60, 12)}{\\text{LCM}(1, 17, 17)} = \\frac{6}{17}$."
+      },
+      {
+        id: 10,
+        chapter: "ch7_9",
+        chapterName: "Ch 7-9: HCF, LCM, Fractions & Decimals",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "Find the greatest number that will divide 55, 127, and 175 so as to leave the same remainder in each case.",
+        options: [
+          { text: "18", isCorrect: false },
+          { text: "24", isCorrect: true },
+          { text: "16", isCorrect: false },
+          { text: "12", isCorrect: false }
+        ],
+        hint: "Calculate the H.C.F. of the pairwise positive differences.",
+        conventional: "Solving linear system $(55-x)=k_1 d, (127-x)=k_2 d, (175-x)=k_3 d$.",
+        quickerMethod: "$\\text{HCF}(127-55, 175-127, 175-55) = \\text{HCF}(72, 48, 120) = 24$."
+      },
+      {
+        id: 11,
+        chapter: "ch7_9",
+        chapterName: "Ch 7-9: HCF, LCM, Fractions & Decimals",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "Convert the mixed recurring decimal $0.4\\overline{32}$ into an equivalent vulgar fraction in lowest terms:",
+        options: [
+          { text: "432 / 990", isCorrect: false },
+          { text: "214 / 495", isCorrect: true },
+          { text: "428 / 999", isCorrect: false },
+          { text: "107 / 248", isCorrect: false }
+        ],
+        hint: "Numerator = $432 - 4$; Denominator = two 9s followed by one 0.",
+        conventional: "$1000x - 10x = 432.32\\dots - 4.32\\dots \\implies 990x = 428 \\implies x = 214/495$.",
+        quickerMethod: "$\\frac{432 - 4}{990} = \\frac{428}{990} = \\frac{214}{495}$ directly."
+      },
+      {
+        id: 12,
+        chapter: "ch7_9",
+        chapterName: "Ch 7-9: HCF, LCM, Fractions & Decimals",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "What is the least multiple of 7 which, when divided by 2, 3, 4, 5, and 6, leaves remainders 1, 2, 3, 4, and 5 respectively?",
+        options: [
+          { text: "119", isCorrect: true },
+          { text: "179", isCorrect: false },
+          { text: "301", isCorrect: false },
+          { text: "239", isCorrect: false }
+        ],
+        hint: "Divisor minus remainder is 1 throughout. Form is $60k - 1$ divisible by 7.",
+        conventional: "Testing values of $k$ sequentially in $(60k - 1)/7$.",
+        quickerMethod: "$\\text{LCM} = 60$. Form: $60k - 1 = 7(8k) + (4k - 1)$. $4k - 1$ is multiple of 7 when $k = 2 \\implies 60(2) - 1 = 119$."
+      },
+      {
+        id: 13,
+        chapter: "ch10",
+        chapterName: "Ch 10: Elementary Algebra",
+        tier: "easy",
+        tierLabel: "Level 1: Foundation",
+        question: "If $x + \\frac{1}{x} = 3$, what is the numerical value of $x^3 + \\frac{1}{x^3}$?",
+        options: [
+          { text: "27", isCorrect: false },
+          { text: "18", isCorrect: true },
+          { text: "21", isCorrect: false },
+          { text: "24", isCorrect: false }
+        ],
+        hint: "Use $(x + 1/x)^3 = x^3 + 1/x^3 + 3(x + 1/x)$.",
+        conventional: "$3^3 = x^3 + 1/x^3 + 3(3) \\implies 27 - 9 = 18$.",
+        quickerMethod: "If $x + 1/x = k$, then $x^3 + 1/x^3 = k^3 - 3k = 27 - 9 = 18$."
+      },
+      {
+        id: 14,
+        chapter: "ch10",
+        chapterName: "Ch 10: Elementary Algebra",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "What value must be added to $8x^3 - 12x^2 + 4x - 5$ to make it exactly divisible by $2x + 1$?",
+        options: [
+          { text: "-11", isCorrect: false },
+          { text: "11", isCorrect: true },
+          { text: "5", isCorrect: false },
+          { text: "6", isCorrect: false }
+        ],
+        hint: "By the Remainder Theorem, evaluate $f(-1/2)$.",
+        conventional: "Perform long division of polynomial by $2x + 1$.",
+        quickerMethod: "$f(-1/2) = 8(-1/8) - 12(1/4) + 4(-1/2) - 5 = -1 - 3 - 2 - 5 = -11$. Required addition $= -(-11) = +11$."
+      },
+      {
+        id: 15,
+        chapter: "ch10",
+        chapterName: "Ch 10: Elementary Algebra",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "If $a + b + c = 0$, what is the simplified value of $\\frac{a^2 + b^2 + c^2}{a^2 - bc}$?",
+        options: [
+          { text: "1", isCorrect: false },
+          { text: "2", isCorrect: true },
+          { text: "0", isCorrect: false },
+          { text: "-1", isCorrect: false }
+        ],
+        hint: "$a^2 + b^2 + c^2 = -2(ab + bc + ca)$.",
+        conventional: "Full algebraic substitutions of $c = -(a+b)$.",
+        quickerMethod: "$a^2+b^2+c^2 = -2[bc + a(b+c)] = -2[bc - a^2] = 2(a^2 - bc)$. Ratio is 2."
+      },
+      {
+        id: 16,
+        chapter: "ch14_15",
+        chapterName: "Ch 14 & 15: Modern Math & Probability",
+        tier: "easy",
+        tierLabel: "Level 1: Foundation",
+        question: "At a gathering, every person shakes hands with every other person once. If 28 handshakes occur, how many persons were present?",
+        options: [
+          { text: "7", isCorrect: false },
+          { text: "8", isCorrect: true },
+          { text: "9", isCorrect: false },
+          { text: "14", isCorrect: false }
+        ],
+        hint: "$\\binom{n}{2} = \\frac{n(n-1)}{2} = 28$.",
+        conventional: "Solve $n^2 - n - 56 = 0 \\implies (n-8)(n+7) = 0 \\implies n = 8$.",
+        quickerMethod: "$n(n-1) = 56 = 8 \\times 7 \\implies n = 8$."
+      },
+      {
+        id: 17,
+        chapter: "ch14_15",
+        chapterName: "Ch 14 & 15: Modern Math & Probability",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "How many distinct words can be formed from the letters of 'EXTRA' such that vowels always remain together?",
+        options: [
+          { text: "24", isCorrect: false },
+          { text: "48", isCorrect: true },
+          { text: "120", isCorrect: false },
+          { text: "72", isCorrect: false }
+        ],
+        hint: "Treat (E, A) as 1 unit. Total 4 units to arrange.",
+        conventional: "Position-by-position vowel slot permutation counting.",
+        quickerMethod: "Arrangements $= 4! \\times 2! = 24 \\times 2 = 48$."
+      },
+      {
+        id: 18,
+        chapter: "ch14_15",
+        chapterName: "Ch 14 & 15: Modern Math & Probability",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "In a crate of 12 oranges, 4 are bad. If 3 oranges are drawn at random, what is the probability that at least one is good?",
+        options: [
+          { text: "1 / 55", isCorrect: false },
+          { text: "54 / 55", isCorrect: true },
+          { text: "45 / 55", isCorrect: false },
+          { text: "3 / 55", isCorrect: false }
+        ],
+        hint: "$P(\\text{at least 1 good}) = 1 - P(\\text{all bad})$.",
+        conventional: "Summing probabilities of 1 good, 2 good, and 3 good.",
+        quickerMethod: "$1 - \\frac{\\binom{4}{3}}{\\binom{12}{3}} = 1 - \\frac{4}{220} = 1 - \\frac{1}{55} = \\frac{54}{55}$."
+      },
+      {
+        id: 19,
+        chapter: "ch16_21_22",
+        chapterName: "Ch 16, 21, 22: Ratios, % & Profit/Loss",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "A dishonest dealer professes to sell at cost price, but uses a weight of 960 gm for 1 kg. What is his percentage profit?",
+        options: [
+          { text: "4%", isCorrect: false },
+          { text: "4 1/6%", isCorrect: true },
+          { text: "5%", isCorrect: false },
+          { text: "4 1/2%", isCorrect: false }
+        ],
+        hint: "Profit $\\% = \\frac{\\text{Error}}{\\text{False Weight}} \\times 100$.",
+        conventional: "Setting unit price Re 1 per gram, CP = 960, SP = 1000.",
+        quickerMethod: "$\\frac{40}{960} \\times 100 = \\frac{1}{24} \\times 100 = 4\\frac{1}{6}\\%$."
+      },
+      {
+        id: 20,
+        chapter: "ch16_21_22",
+        chapterName: "Ch 16, 21, 22: Ratios, % & Profit/Loss",
+        tier: "hard",
+        tierLabel: "Level 3: Advanced Challenger",
+        question: "In 40 litres mixture of milk and water, ratio is 3 : 1. How much water must be added so that the ratio becomes 2 : 1?",
+        options: [
+          { text: "4 litres", isCorrect: false },
+          { text: "5 litres", isCorrect: true },
+          { text: "6.5 litres", isCorrect: false },
+          { text: "7.5 litres", isCorrect: false }
+        ],
+        hint: "Milk remains constant at 30 litres. In new 2:1 ratio, water must be 15 litres.",
+        conventional: "Milk = 30L, Water = 10L. $\\frac{30}{10+w} = \\frac{2}{1} \\implies 10+w = 15 \\implies w = 5$.",
+        quickerMethod: "Water added $= \\frac{40(3 \\times 1 - 1 \\times 2)}{2(3 + 1)} = \\frac{40}{8} = 5\\text{ litres}$."
+      },
+      {
+        id: 21,
+        chapter: "ch16_21_22",
+        chapterName: "Ch 16, 21, 22: Ratios, % & Profit/Loss",
+        tier: "easy",
+        tierLabel: "Level 1: Foundation",
+        question: "If the price of a commodity increases by 25%, by what percentage must consumption be reduced to keep expenditure unchanged?",
+        options: [
+          { text: "25%", isCorrect: false },
+          { text: "20%", isCorrect: true },
+          { text: "16 2/3%", isCorrect: false },
+          { text: "22.5%", isCorrect: false }
+        ],
+        hint: "Reduction $= \\frac{r}{100 + r} \\times 100\\%$.",
+        conventional: "Old: $100 \\times 100 = 10000$. New price 125 $\\implies$ consumption $10000/125 = 80$. Reduction = 20%.",
+        quickerMethod: "$\\frac{25}{125} \\times 100 = \\frac{1}{5} \\times 100 = 20\\%$."
+      },
+      {
+        id: 22,
+        chapter: "ch16_21_22",
+        chapterName: "Ch 16, 21, 22: Ratios, % & Profit/Loss",
+        tier: "medium",
+        tierLabel: "Level 2: Exam Standard",
+        question: "A worker's wage is increased by 10% and then decreased by 10%. What is the net percentage change in his wage?",
+        options: [
+          { text: "No change (0%)", isCorrect: false },
+          { text: "1% increase", isCorrect: false },
+          { text: "1% decrease", isCorrect: true },
+          { text: "2% decrease", isCorrect: false }
+        ],
+        hint: "Equal increase and decrease of $x\\%$ results in net loss of $x^2 / 100\\%$.",
+        conventional: "100 becomes 110, then 110 drops by 11 to 99. Net change is -1%.",
+        quickerMethod: "$-\\frac{10^2}{100}\\% = -1\\%$ (1% decrease)."
+      }
+    ];
+
+    /* State Variables */
+    let currentFilterChapter = "all";
+    let currentFilterTier = "all";
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userState = {};
+    const TEST_DURATION_SECONDS = 25 * 60;
+    let timeRemaining = TEST_DURATION_SECONDS;
+    let timerInterval = null;
+
+    /* In-App Notice Modal (Safe replacement for alert) */
+    function showNotice(title, message, iconClass = "fa-solid fa-bell", iconColor = "text-amber-600 bg-amber-100") {
+      document.getElementById("noticeTitle").innerText = title;
+      document.getElementById("noticeMsg").innerText = message;
+      const iconContainer = document.getElementById("noticeIcon");
+      iconContainer.className = `w-12 h-12 mx-auto rounded-full flex items-center justify-center text-xl ${iconColor}`;
+      iconContainer.innerHTML = `<i class="${iconClass}"></i>`;
+      document.getElementById("noticeModal").classList.remove("hidden");
+    }
+
+    function hideNotice() {
+      document.getElementById("noticeModal").classList.add("hidden");
+    }
+
+    /* Core Initialization */
+    function initPortal() {
+      filterQuestions();
+      initPalette();
+      renderQuestion();
+      startTimer();
+      bindEvents();
+      initCanvas();
+    }
+
+    function filterQuestions() {
+      activeQuestions = QUESTION_BANK.filter(q => {
+        const matchChapter = (currentFilterChapter === "all" || q.chapter === currentFilterChapter);
+        const matchTier = (currentFilterTier === "all" || q.tier === currentFilterTier);
+        return matchChapter && matchTier;
+      });
+
+      if (activeQuestions.length === 0) {
+        activeQuestions = [...QUESTION_BANK];
+      }
+
+      activeQuestions.forEach(q => {
+        if (!userState[q.id]) {
+          userState[q.id] = { status: 'not_visited', selectedOptionIndex: null };
+        }
+      });
+
+      currentIndex = 0;
+      initPalette();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (activeQuestions.length === 0) return;
+      const q = activeQuestions[currentIndex];
+
+      if (userState[q.id].status === 'not_visited') {
+        userState[q.id].status = 'not_answered';
+      }
+
+      document.getElementById("qNumberBadge").innerText = `Question ${String(currentIndex + 1).padStart(2, '0')}`;
+      document.getElementById("qTierBadge").innerText = q.tierLabel;
+      document.getElementById("qChapterBadge").innerText = q.chapterName;
+      document.getElementById("questionText").innerHTML = q.question;
+      document.getElementById("hintContent").innerText = q.hint;
+      document.getElementById("hintBox").classList.add("hidden");
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      const currentSelection = userState[q.id].selectedOptionIndex;
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = (currentSelection === idx);
+        const card = document.createElement("label");
+        card.className = `flex items-center p-3.5 rounded-xl border cursor-pointer transition text-sm ${
+          isSelected 
+            ? "bg-indigo-50/80 border-indigo-600 ring-2 ring-indigo-500/20 text-indigo-950 font-medium" 
+            : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700"
+        }`;
+        
+        card.innerHTML = `
+          <input type="radio" name="cbtOption" value="${idx}" class="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500 cursor-pointer" ${isSelected ? "checked" : ""}>
+          <span class="ml-3 text-slate-800 math-font">${opt.text}</span>
+        `;
+
+        card.addEventListener("click", () => {
+          userState[q.id].selectedOptionIndex = idx;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(card);
+      });
+
+      document.getElementById("prevBtn").disabled = (currentIndex === 0);
+      updatePaletteUI();
+    }
+
+    function initPalette() {
+      const paletteGrid = document.getElementById("paletteGrid");
+      paletteGrid.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `paletteBtn_${q.id}`;
+        btn.className = "w-9 h-9 rounded text-xs font-bold transition flex items-center justify-center border shadow-sm";
+        btn.innerText = idx + 1;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        paletteGrid.appendChild(btn);
+      });
+
+      document.getElementById("paletteTotalCount").innerText = `Total: ${activeQuestions.length} Qs`;
+    }
+
+    function updatePaletteUI() {
+      let countAnswered = 0;
+      let countNotAnswered = 0;
+      let countNotVisited = 0;
+      let countMarked = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const state = userState[q.id];
+        const btn = document.getElementById(`paletteBtn_${q.id}`);
+        if (!btn) return;
+
+        btn.className = "w-9 h-9 rounded text-xs font-bold transition flex items-center justify-center border shadow-sm";
+
+        if (idx === currentIndex) {
+          btn.classList.add("ring-2", "ring-indigo-600", "ring-offset-2");
+        }
+
+        switch(state.status) {
+          case 'answered':
+            btn.classList.add("bg-emerald-500", "text-white", "border-emerald-600");
+            countAnswered++;
+            break;
+          case 'not_answered':
+            btn.classList.add("bg-rose-500", "text-white", "border-rose-600");
+            countNotAnswered++;
+            break;
+          case 'marked':
+            btn.classList.add("bg-purple-600", "text-white", "border-purple-700");
+            countMarked++;
+            break;
+          case 'answered_marked':
+            btn.classList.add("bg-purple-600", "text-white", "border-purple-700", "relative");
+            btn.innerHTML = `${idx + 1}<span class="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-400"></span>`;
+            countAnswered++;
+            break;
+          default:
+            btn.classList.add("bg-slate-200", "text-slate-700", "border-slate-300");
+            countNotVisited++;
+            break;
+        }
+      });
+
+      document.getElementById("legendAnswered").innerText = countAnswered;
+      document.getElementById("legendNotAnswered").innerText = countNotAnswered;
+      document.getElementById("legendNotVisited").innerText = countNotVisited;
+      document.getElementById("legendMarked").innerText = countMarked;
+    }
+
+    function saveAndNext() {
+      const q = activeQuestions[currentIndex];
+      if (userState[q.id].selectedOptionIndex !== null) {
+        userState[q.id].status = 'answered';
+      } else {
+        userState[q.id].status = 'not_answered';
+      }
+
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        updatePaletteUI();
+      }
+    }
+
+    function markForReviewAndNext() {
+      const q = activeQuestions[currentIndex];
+      if (userState[q.id].selectedOptionIndex !== null) {
+        userState[q.id].status = 'answered_marked';
+      } else {
+        userState[q.id].status = 'marked';
+      }
+
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        updatePaletteUI();
+      }
+    }
+
+    function clearResponse() {
+      const q = activeQuestions[currentIndex];
+      userState[q.id].selectedOptionIndex = null;
+      userState[q.id].status = 'not_answered';
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          showNotice("Time Expired", "Exam duration has elapsed. Submitting test automatically.", "fa-solid fa-hourglass-end", "text-rose-600 bg-rose-100");
+          submitTest();
+          return;
+        }
+        timeRemaining--;
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        document.getElementById("timerDisplay").innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (timeRemaining < 300) {
+          document.getElementById("timerCard").classList.add("bg-rose-950", "border-rose-600");
+          document.getElementById("timerDisplay").classList.add("text-rose-400");
+        }
+      }, 1000);
+    }
+
+    function submitTest() {
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+
+      activeQuestions.forEach(q => {
+        const state = userState[q.id];
+        if (state.selectedOptionIndex === null) {
+          unattempted++;
+        } else {
+          if (q.options[state.selectedOptionIndex].isCorrect) {
+            correct++;
+          } else {
+            incorrect++;
+          }
+        }
+      });
+
+      const totalAttempted = correct + incorrect;
+      const penalty = incorrect * 0.25;
+      const finalScore = Math.max(0, (correct * 1.0) - penalty);
+      const accuracy = totalAttempted > 0 ? Math.round((correct / totalAttempted) * 100) : 0;
+      const attemptRate = Math.round((totalAttempted / activeQuestions.length) * 100);
+
+      document.getElementById("resFinalScore").innerText = finalScore.toFixed(2);
+      document.getElementById("resMaxScore").innerText = `Out of ${activeQuestions.length}.00`;
+      document.getElementById("resAccuracy").innerText = `${accuracy}%`;
+      document.getElementById("resCorrectRatio").innerText = `${correct} Correct / ${totalAttempted} Attempted`;
+      document.getElementById("resAttemptRate").innerText = `${attemptRate}%`;
+      document.getElementById("resAttemptedCount").innerText = `${totalAttempted} of ${activeQuestions.length} Answered`;
+      document.getElementById("resPenalty").innerText = `-${penalty.toFixed(2)}`;
+      document.getElementById("resIncorrectCount").innerText = `${incorrect} Wrong (-0.25 ea)`;
+
+      renderDetailedSolutions();
+      document.getElementById("resultsModal").classList.remove("hidden");
+    }
+
+    function renderDetailedSolutions(onlyMistakes = false) {
+      const container = document.getElementById("detailedSolutionsList");
+      container.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const state = userState[q.id];
+        const isAnswered = state.selectedOptionIndex !== null;
+        const isCorrect = isAnswered && q.options[state.selectedOptionIndex].isCorrect;
+
+        if (onlyMistakes && (isCorrect || !isAnswered)) return;
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-50 border border-slate-200 rounded-xl p-4 md:p-5 space-y-3";
+
+        let statusBadge = "";
+        if (!isAnswered) {
+          statusBadge = `<span class="bg-slate-200 text-slate-700 font-semibold px-2 py-0.5 rounded text-[11px]">Unattempted</span>`;
+        } else if (isCorrect) {
+          statusBadge = `<span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-[11px] flex items-center"><i class="fa-solid fa-check mr-1"></i>Correct (+1.0)</span>`;
+        } else {
+          statusBadge = `<span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded text-[11px] flex items-center"><i class="fa-solid fa-xmark mr-1"></i>Incorrect (-0.25)</span>`;
+        }
+
+        const userChoiceText = isAnswered ? q.options[state.selectedOptionIndex].text : "None Selected";
+        const correctOpt = q.options.find(o => o.isCorrect);
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <span class="font-bold text-slate-800 text-xs">Q${idx + 1}: ${q.chapterName} &bull; ${q.tierLabel}</span>
+            ${statusBadge}
+          </div>
+          <div class="text-sm font-medium text-slate-900 math-font">${q.question}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded bg-white border border-slate-200">
+              <span class="text-slate-500 block text-[10px]">Your Response:</span>
+              <strong class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userChoiceText}</strong>
+            </div>
+            <div class="p-2 rounded bg-emerald-50/70 border border-emerald-200">
+              <span class="text-emerald-700 block text-[10px]">Verified Correct Answer:</span>
+              <strong class="text-emerald-900">${correctOpt.text}</strong>
+            </div>
+          </div>
+          <div class="mt-2 bg-white p-3.5 rounded-lg border border-slate-200 space-y-2 text-xs">
+            <div class="font-bold text-indigo-900 flex items-center">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-500 mr-1.5"></i>
+              Professor's Quicker Method:
+            </div>
+            <div class="text-slate-700 font-mono text-[11px] bg-slate-50 p-2 rounded border border-slate-100">
+              ${q.quickerMethod}
+            </div>
+            <div class="text-slate-500 text-[11px] leading-normal pt-1">
+              <strong>Traditional Route:</strong> ${q.conventional}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* Scratchpad Drawing Engine */
+    let canvas, ctx;
+    let isDrawing = false;
+    let currentTool = "pen";
+
+    function initCanvas() {
+      canvas = document.getElementById("scratchCanvas");
+      ctx = canvas.getContext("2d");
+
+      function resize() {
+        const wrapper = document.getElementById("canvasWrapper");
+        if (!wrapper) return;
+        const rect = wrapper.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      setTimeout(resize, 200);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        isDrawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        const p = getPos(e);
+        const size = document.getElementById("penSizeSelect").value;
+        const color = document.getElementById("penColorPicker").value;
+
+        ctx.lineWidth = size;
+        if (currentTool === "eraser") {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = size * 3;
+        } else {
+          ctx.strokeStyle = color;
+        }
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function stopDraw() {
+        isDrawing = false;
+        ctx.closePath();
+      }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", draw);
+      canvas.addEventListener("mouseup", stopDraw);
+      canvas.addEventListener("mouseleave", stopDraw);
+
+      // Touch handlers
+      canvas.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        startDraw(touch);
+      }, { passive: false });
+
+      canvas.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        draw(touch);
+      }, { passive: false });
+
+      canvas.addEventListener("touchend", stopDraw);
+    }
+
+    /* Event Listeners */
+    function bindEvents() {
+      document.getElementById("saveNextBtn").addEventListener("click", saveAndNext);
+      document.getElementById("markReviewBtn").addEventListener("click", markForReviewAndNext);
+      document.getElementById("clearResponseBtn").addEventListener("click", clearResponse);
+      document.getElementById("prevBtn").addEventListener("click", prevQuestion);
+
+      document.getElementById("toggleHintBtn").addEventListener("click", () => {
+        document.getElementById("hintBox").classList.toggle("hidden");
+      });
+
+      // Chapter Filter
+      document.getElementById("chapterSelect").addEventListener("change", (e) => {
+        currentFilterChapter = e.target.value;
+        filterQuestions();
+      });
+
+      // Tier Filter buttons
+      document.querySelectorAll(".tier-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tier-filter-btn").forEach(b => {
+            b.classList.remove("bg-indigo-600", "text-white");
+            b.classList.add("bg-white", "text-slate-700");
+          });
+          btn.classList.remove("bg-white", "text-slate-700");
+          btn.classList.add("bg-indigo-600", "text-white");
+          currentFilterTier = btn.getAttribute("data-filter");
+          filterQuestions();
+        });
+      });
+
+      // Modals
+      document.getElementById("scratchpadBtn").addEventListener("click", () => {
+        document.getElementById("scratchpadModal").classList.remove("hidden");
+        setTimeout(() => {
+          const wrapper = document.getElementById("canvasWrapper");
+          canvas.width = wrapper.clientWidth;
+          canvas.height = wrapper.clientHeight;
+        }, 100);
+      });
+      document.getElementById("closeScratchpadBtn").addEventListener("click", () => {
+        document.getElementById("scratchpadModal").classList.add("hidden");
+      });
+
+      document.getElementById("formulaBtn").addEventListener("click", () => {
+        document.getElementById("formulaModal").classList.remove("hidden");
+      });
+      document.getElementById("closeFormulaBtn").addEventListener("click", () => {
+        document.getElementById("formulaModal").classList.add("hidden");
+      });
+
+      document.getElementById("syllabusBtn").addEventListener("click", () => {
+        document.getElementById("syllabusModal").classList.remove("hidden");
+      });
+      document.getElementById("closeSyllabusBtn").addEventListener("click", () => {
+        document.getElementById("syllabusModal").classList.add("hidden");
+      });
+
+      document.getElementById("closeResultsBtn").addEventListener("click", () => {
+        document.getElementById("resultsModal").classList.add("hidden");
+      });
+
+      document.getElementById("submitTestBtn").addEventListener("click", submitTest);
+
+      document.getElementById("resetTestBtn").addEventListener("click", () => {
+        activeQuestions.forEach(q => {
+          userState[q.id] = { status: 'not_visited', selectedOptionIndex: null };
+        });
+        currentIndex = 0;
+        timeRemaining = TEST_DURATION_SECONDS;
+        renderQuestion();
+        showNotice("Test Reset", "All answers cleared. Timer reset to 25:00.", "fa-solid fa-rotate-left", "text-indigo-600 bg-indigo-100");
+      });
+
+      document.getElementById("retakeExamBtn").addEventListener("click", () => {
+        document.getElementById("resultsModal").classList.add("hidden");
+        activeQuestions.forEach(q => {
+          userState[q.id] = { status: 'not_visited', selectedOptionIndex: null };
+        });
+        currentIndex = 0;
+        timeRemaining = TEST_DURATION_SECONDS;
+        renderQuestion();
+      });
+
+      document.getElementById("printReportBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("closeNoticeBtn").addEventListener("click", hideNotice);
+
+      // Scratchpad tools
+      document.getElementById("penToolBtn").addEventListener("click", () => {
+        currentTool = "pen";
+        document.getElementById("penToolBtn").classList.add("bg-indigo-600", "text-white");
+        document.getElementById("eraserToolBtn").classList.remove("bg-indigo-600", "text-white");
+        document.getElementById("eraserToolBtn").classList.add("bg-white", "text-slate-700");
+      });
+
+      document.getElementById("eraserToolBtn").addEventListener("click", () => {
+        currentTool = "eraser";
+        document.getElementById("eraserToolBtn").classList.add("bg-indigo-600", "text-white");
+        document.getElementById("penToolBtn").classList.remove("bg-indigo-600", "text-white");
+        document.getElementById("penToolBtn").classList.add("bg-white", "text-slate-700");
+      });
+
+      document.getElementById("clearCanvasBtn").addEventListener("click", () => {
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+
+      // Review filters
+      document.getElementById("filterAllRevBtn").addEventListener("click", () => {
+        document.getElementById("filterAllRevBtn").className = "px-2.5 py-1 rounded bg-indigo-600 text-white font-medium";
+        document.getElementById("filterIncorrectRevBtn").className = "px-2.5 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium";
+        renderDetailedSolutions(false);
+      });
+
+      document.getElementById("filterIncorrectRevBtn").addEventListener("click", () => {
+        document.getElementById("filterIncorrectRevBtn").className = "px-2.5 py-1 rounded bg-indigo-600 text-white font-medium";
+        document.getElementById("filterAllRevBtn").className = "px-2.5 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 font-medium";
+        renderDetailedSolutions(true);
+      });
+    }
+
+    // Launch on Load
+    window.onload = initPortal;
+  </script>
+</body>
+</html>
